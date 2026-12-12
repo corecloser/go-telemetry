@@ -142,6 +142,8 @@ func onlyHere(way string) int {
 			return 1
 		}
 
+		unwatched()
+
 		child := exec.CommandContext(context.Background(), os.Args[0])
 		child.Env = os.Environ()
 
@@ -161,6 +163,8 @@ func onlyHere(way string) int {
 			return 1
 		}
 
+		unwatched()
+
 		between := exec.CommandContext(context.Background(), os.Args[0])
 		between.Env = os.Environ()
 
@@ -170,8 +174,9 @@ func onlyHere(way string) int {
 			return 1
 		}
 
-		// The time for the orphan to become the program that faults, and
-		// for what it printed of that to be where it was sent.
+		// The time for the orphan to become the program that faults: had it
+		// taken this program's role, what the runtime printed of that would
+		// be with the first process by now.
 		time.Sleep(2 * time.Second)
 	case "leaves an orphan":
 		return orphaned()
@@ -228,6 +233,16 @@ func another() int {
 	time.Sleep(3 * time.Second)
 
 	return 0
+}
+
+// unwatched takes the endpoint out of this process's environment, and so
+// out of that of what it starts next: a program with none is not watched.
+// A process with a role of its own to take would start a watcher beside
+// itself, which the kernel ends with the first process, in the middle of
+// its report as often as not: and a request cut there is one the endpoint
+// of a test complains of.
+func unwatched() {
+	_ = os.Unsetenv(endpointVariable)
 }
 
 // started starts this program again in a way, with this process's
@@ -532,7 +547,10 @@ func TestARoleAnEnvironmentGivesIsNotTaken(t *testing.T) {
 // process the program starts, which is another process: its child, and one
 // its child left to the first process, which has the first process for its
 // parent as the program has. The crash of neither is the program's: the
-// first process reports none of the program, which ends as it would.
+// first process reports none of the program, which ends as it would. Nor
+// does anything else report: the two are given no endpoint, so that neither
+// starts a watcher of its own, and whatever the endpoint is sent is the
+// first process's doing.
 func TestAProcessTheProgramStartsIsNotTheProgram(t *testing.T) {
 	t.Parallel()
 
@@ -547,13 +565,9 @@ func TestAProcessTheProgramStartsIsNotTheProgram(t *testing.T) {
 				t.Fatalf("the program %s\n%s", ran.ended, ran.output)
 			}
 
-			// The other process's own watcher, beside it, may have its report
-			// through before the first process exits, or not: none is of the
-			// program.
-			for _, record := range got.records() {
-				if pid := mapped(record.GetAttributes())["process.pid"]; pid == int64(ran.programPID(t)) {
-					t.Errorf("a crash of the program, process %v, was reported: it had none\n%s", pid, ran.output)
-				}
+			if reported := got.records(); len(reported) != 0 {
+				t.Errorf("%d crashes were reported, the first of process %v: the program had none\n%s",
+					len(reported), mapped(reported[0].GetAttributes())["process.pid"], ran.output)
 			}
 		})
 	}
