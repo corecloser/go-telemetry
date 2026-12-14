@@ -1,6 +1,6 @@
 //go:build unix
 
-package telemetry_test
+package conformance_test
 
 import (
 	"errors"

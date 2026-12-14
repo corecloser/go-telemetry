@@ -1,4 +1,4 @@
-package telemetry_test
+package conformance_test
 
 // What holds the prototype to OTLP: every request it sends is decoded with
 // OpenTelemetry's own generated types (go.opentelemetry.io/proto/otlp), and
@@ -30,9 +30,8 @@ import (
 	metrics "go.opentelemetry.io/proto/otlp/metrics/v1"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/forkcloser/go-xhttp"
-
 	"github.com/forkcloser/go-telemetry"
+	"github.com/forkcloser/go-xhttp"
 )
 
 // receiver is a stand-in OTLP/HTTP endpoint that keeps what it is sent,

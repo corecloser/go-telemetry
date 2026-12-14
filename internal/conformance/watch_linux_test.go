@@ -1,6 +1,6 @@
 //go:build linux
 
-package telemetry_test
+package conformance_test
 
 // The watcher as the first process of a container. A container is, to what
 // runs in it, a namespace of processes in which it is number 1: the tests
@@ -435,7 +435,7 @@ func TestTheFirstProcessReportsACrash(t *testing.T) {
 	stack := text(attrs["exception.stacktrace"])
 
 	if ran.status != 2 || attrs["exception.type"] != "panic" || attrs["process.exit.code"] != int64(2) ||
-		attrs["process.pid"] != int64(ran.programPID(t)) || !strings.Contains(stack, "telemetry_test.program.func1") {
+		attrs["process.pid"] != int64(ran.programPID(t)) || !strings.Contains(stack, "conformance_test.program.func1") {
 		t.Errorf("a panic: %s, reported as %v with exit code %v of process %v\n%s",
 			ran.ended, attrs["exception.type"], attrs["process.exit.code"], attrs["process.pid"], stack)
 	}

@@ -1,4 +1,4 @@
-package telemetry_test
+package conformance_test
 
 // What an endpoint answers a request it took: OTLP's partial success, which
 // says how many of the request's items it rejected, and why.

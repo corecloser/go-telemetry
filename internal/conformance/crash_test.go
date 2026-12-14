@@ -1,4 +1,4 @@
-package telemetry_test
+package conformance_test
 
 import (
 	"regexp"

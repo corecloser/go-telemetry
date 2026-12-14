@@ -293,8 +293,10 @@ process, an `init` that started the program for one, it changes nothing.
 The library imports the standard library, go-xhttp, `golang.org/x/sys`, and
 the zstd encoder of `github.com/klauspost/compress`: the standard library
 has none.
-The tests alone import OpenTelemetry's generated types, to decode what the
-library sent.
+The tests import OpenTelemetry's generated types, to decode what the library
+sent, and are a module of their own for it, `internal/conformance`: a program
+that imports the library resolves none of what only its tests need. `just
+test` runs them against this tree.
 
 ## What is not built
 

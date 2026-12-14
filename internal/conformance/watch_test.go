@@ -1,4 +1,4 @@
-package telemetry_test
+package conformance_test
 
 // The watcher is tested as it is used: this test binary is run again as a
 // program whose main calls Watch first and then ends in one of several ways,
@@ -25,9 +25,8 @@ import (
 
 	logs "go.opentelemetry.io/proto/otlp/logs/v1"
 
-	"github.com/forkcloser/go-xhttp"
-
 	"github.com/forkcloser/go-telemetry"
+	"github.com/forkcloser/go-xhttp"
 )
 
 const (
@@ -365,15 +364,15 @@ func TestACrashIsReported(t *testing.T) {
 		in string
 	}{
 		"panics in another goroutine": {
-			kind: "panic", message: "oops, in another goroutine", in: "telemetry_test.program.func1",
+			kind: "panic", message: "oops, in another goroutine", in: "conformance_test.program.func1",
 		},
 		"faults": {
 			kind: "panic", message: "runtime error: invalid memory address or nil pointer dereference",
-			in: "telemetry_test.fault",
+			in: "conformance_test.fault",
 		},
 		"unlocks a mutex that is not locked": {
 			// The runtime's reason is on standard error alone.
-			kind: "fatal error", message: "in internal/sync.fatal", in: "telemetry_test.unlocking",
+			kind: "fatal error", message: "in internal/sync.fatal", in: "conformance_test.unlocking",
 		},
 	} {
 		got := receive(t)
