@@ -1,4 +1,4 @@
-package telemetry_test
+package conformance_test
 
 // The Go runtime's own metrics, which an exporter sends with the program's:
 // under the names, the units and the kinds OpenTelemetry's conventions give

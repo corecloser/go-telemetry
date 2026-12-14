@@ -15,7 +15,7 @@ security: do::security::default
 # and a skip proves nothing. This runs the suite as root and takes a skip for
 # a failure.
 [doc("Run the suite as root, where the tests of the watcher as a container's first process do not skip (Linux only)")]
-test-first-process:
+test-first-process: do::test::go::_go-work
     #!/usr/bin/env bash
     set -euo pipefail
     host="$(go env GOHOSTOS)"
@@ -23,10 +23,12 @@ test-first-process:
         echo "test-first-process: a namespace of processes is Linux's; this host is $host" >&2
         exit 1
     fi
-    out="${LIMEN_BUILD:-.build}/first-process"
+    out="$LIMEN_BUILD/first-process"
     mkdir -p "$out"
-    go test -c -o "$out/telemetry.test" .
-    sudo -n "$out/telemetry.test" -test.v 2>&1 | tee "$out/log"
+    # The tests are a module of their own, built in its workspace with this
+    # tree and run from their directory, as `go test` runs them.
+    GOWORK="$LIMEN_BUILD/work/conformance/go.work" go -C internal/conformance test -c -o "$out/telemetry.test" .
+    (cd internal/conformance && sudo -n "$out/telemetry.test" -test.v) 2>&1 | tee "$out/log"
     if grep -Eq '^[[:space:]]*--- SKIP' "$out/log"; then
         echo "test-first-process: a test skipped, which here is a test that did not run:" >&2
         grep -E '^[[:space:]]*--- SKIP' "$out/log" >&2

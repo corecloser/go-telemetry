@@ -1,6 +1,6 @@
 //go:build windows
 
-package telemetry_test
+package conformance_test
 
 import "testing"
 

@@ -1,4 +1,4 @@
-package telemetry_test
+package conformance_test
 
 import (
 	"crypto/ecdsa"
@@ -23,9 +23,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/forkcloser/go-xhttp"
-
 	"github.com/forkcloser/go-telemetry"
+	"github.com/forkcloser/go-xhttp"
 )
 
 // TestARequestIsCompressed: every request is zstd and says so, which the

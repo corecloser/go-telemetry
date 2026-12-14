@@ -1,4 +1,4 @@
-package telemetry_test
+package conformance_test
 
 // What an endpoint that cannot take a request for now is owed before the
 // next: OTLP has a client wait for as long as a Retry-After asks, and back
