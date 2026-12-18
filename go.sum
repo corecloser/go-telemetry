@@ -1,6 +1,6 @@
-github.com/forkcloser/go-xhttp v0.0.0-20261206183941-9eb57732f38e h1:1htaSuKjvKfZvdfnoh2Bwk2SM5C0xVT9x6m4L1GEK6g=
-github.com/forkcloser/go-xhttp v0.0.0-20261206183941-9eb57732f38e/go.mod h1:TuaObrsXR3ogHa9byHxF2XA4xdrbRklDkgyVCSm7kQ0=
 github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
 github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+go.farcloser.world/xhttp v0.0.0-20261218041929-46c6df851399 h1:cJeBGALlywVMWkSrfy7dyu/nJqaoVDu/uIMuwyGzgfk=
+go.farcloser.world/xhttp v0.0.0-20261218041929-46c6df851399/go.mod h1:b0IIgQsL8bq0nyHIsTdBggt1Zfie4cf700XwB2/lcDk=
 golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
 golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=

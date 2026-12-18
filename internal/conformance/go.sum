@@ -1,5 +1,3 @@
-github.com/forkcloser/go-xhttp v0.0.0-20261206183941-9eb57732f38e h1:1htaSuKjvKfZvdfnoh2Bwk2SM5C0xVT9x6m4L1GEK6g=
-github.com/forkcloser/go-xhttp v0.0.0-20261206183941-9eb57732f38e/go.mod h1:TuaObrsXR3ogHa9byHxF2XA4xdrbRklDkgyVCSm7kQ0=
 github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=
 github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
@@ -8,6 +6,8 @@ github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 h1:vzlTzzi4tHLa/JQdIE5LeXw6SEX
 github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0/go.mod h1:FHXQZnW5pA0txiMr3jApv9uNJzZ+7mYZd+u+PPenCFU=
 github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
 github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+go.farcloser.world/xhttp v0.0.0-20261218041929-46c6df851399 h1:cJeBGALlywVMWkSrfy7dyu/nJqaoVDu/uIMuwyGzgfk=
+go.farcloser.world/xhttp v0.0.0-20261218041929-46c6df851399/go.mod h1:b0IIgQsL8bq0nyHIsTdBggt1Zfie4cf700XwB2/lcDk=
 go.opentelemetry.io/proto/otlp v1.12.0 h1:QCPOHxzH43EdCgIvfayKyU2/2HFG9xgvE5dhI/YF1iM=
 go.opentelemetry.io/proto/otlp v1.12.0/go.mod h1:A3BYvmmDraYqR7B9xZBGvYyXw+fN4Rd7N2uoZLO2dLI=
 golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=

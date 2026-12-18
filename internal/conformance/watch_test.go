@@ -23,10 +23,10 @@ import (
 	"testing"
 	"time"
 
+	"go.farcloser.world/xhttp"
 	logs "go.opentelemetry.io/proto/otlp/logs/v1"
 
-	"github.com/forkcloser/go-telemetry"
-	"github.com/forkcloser/go-xhttp"
+	"go.farcloser.world/telemetry"
 )
 
 const (

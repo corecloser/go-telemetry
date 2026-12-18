@@ -19,9 +19,8 @@ import (
 	"time"
 
 	"github.com/klauspost/compress/zstd"
-
-	"github.com/forkcloser/go-xhttp"
-	"github.com/forkcloser/go-xhttp/retry"
+	"go.farcloser.world/xhttp"
+	"go.farcloser.world/xhttp/retry"
 )
 
 const (
@@ -42,7 +41,7 @@ const (
 	longestWait  = time.Minute
 	longestAsked = 5 * time.Minute
 
-	scopeName = "github.com/forkcloser/go-telemetry"
+	scopeName = "go.farcloser.world/telemetry"
 
 	// protobuf is the Content-Type of a request, and of the answer to it.
 	protobuf = "application/x-protobuf"

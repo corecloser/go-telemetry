@@ -23,6 +23,7 @@ import (
 	"time"
 
 	"github.com/klauspost/compress/zstd"
+	"go.farcloser.world/xhttp"
 	logsservice "go.opentelemetry.io/proto/otlp/collector/logs/v1"
 	metricsservice "go.opentelemetry.io/proto/otlp/collector/metrics/v1"
 	common "go.opentelemetry.io/proto/otlp/common/v1"
@@ -30,8 +31,7 @@ import (
 	metrics "go.opentelemetry.io/proto/otlp/metrics/v1"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/forkcloser/go-telemetry"
-	"github.com/forkcloser/go-xhttp"
+	"go.farcloser.world/telemetry"
 )
 
 // receiver is a stand-in OTLP/HTTP endpoint that keeps what it is sent,

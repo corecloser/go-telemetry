@@ -20,7 +20,7 @@ import (
 	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/forkcloser/go-telemetry"
+	"go.farcloser.world/telemetry"
 )
 
 const logsPath, metricsPath = "/v1/logs", "/v1/metrics"

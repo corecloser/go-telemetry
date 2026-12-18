@@ -5,7 +5,7 @@ OTLP/HTTP endpoint. The program keeps logging with `log/slog`; nothing is
 written to disk, and nothing makes the program wait.
 
 ```go
-import "github.com/forkcloser/go-telemetry"
+import "go.farcloser.world/telemetry"
 ```
 
 ## Logs and metrics
@@ -103,7 +103,7 @@ What an exporter promises:
   latency and of the collector's pauses, and the processor time by state are
   not sent.
 
-Every request goes through [go-xhttp](https://github.com/forkcloser/go-xhttp),
+Every request goes through [go-xhttp](https://github.com/corecloser/go-xhttp),
 and through nothing else: the exporter makes clients of its own, one for the
 logs and one for the metrics, under `Config.Transport`, which is go-xhttp's
 configuration. Its zero value is go-xhttp's strictest: https, one key

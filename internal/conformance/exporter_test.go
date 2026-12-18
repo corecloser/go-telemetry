@@ -21,10 +21,10 @@ import (
 	"testing"
 	"time"
 
+	"go.farcloser.world/xhttp"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/forkcloser/go-telemetry"
-	"github.com/forkcloser/go-xhttp"
+	"go.farcloser.world/telemetry"
 )
 
 // TestARequestIsCompressed: every request is zstd and says so, which the

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/forkcloser/go-telemetry"
+	"go.farcloser.world/telemetry"
 )
 
 // recovered is the attributes of the record a station's exporter sends for a

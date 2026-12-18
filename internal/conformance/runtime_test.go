@@ -16,7 +16,7 @@ import (
 
 	metrics "go.opentelemetry.io/proto/otlp/metrics/v1"
 
-	"github.com/forkcloser/go-telemetry"
+	"go.farcloser.world/telemetry"
 )
 
 const mebibyte = 1 << 20

@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/forkcloser/go-telemetry"
+	"go.farcloser.world/telemetry"
 )
 
 // TestAnEndpointThatCannotTakeARequestIsAskedLessAndLess: with no
