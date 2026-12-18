@@ -1,0 +1,171 @@
+[
+  {
+    "name": "two frames",
+    "type": "panic",
+    "how": "",
+    "frames": [
+      "main.fault",
+      "main.main"
+    ],
+    "fingerprint": "8a1932b58e18e1ce89cdfc6d193f8c6c"
+  },
+  {
+    "name": "one frame",
+    "type": "panic",
+    "how": "",
+    "frames": [
+      "main.fault"
+    ],
+    "fingerprint": "dd46b797abbe1616e4e364896152e957"
+  },
+  {
+    "name": "the same frames under another type",
+    "type": "SIGSEGV",
+    "how": "",
+    "frames": [
+      "main.fault",
+      "main.main"
+    ],
+    "fingerprint": "108396926e0580c27f8ee6ad1c80df83"
+  },
+  {
+    "name": "names of another language",
+    "type": "TypeError",
+    "how": "",
+    "frames": [
+      "Cart.total",
+      "<anonymous>",
+      "async Server.handle"
+    ],
+    "fingerprint": "6de25e207d1ffac74f0791ee44cb0dce"
+  },
+  {
+    "name": "names with spaces and brackets",
+    "type": "panic",
+    "how": "",
+    "frames": [
+      "app::worker::run",
+      "<app::Job as app::Task>::poll",
+      "app::main"
+    ],
+    "fingerprint": "e6a09d223ad5178458cfc25ecc931f6a"
+  },
+  {
+    "name": "a name that is not ASCII",
+    "type": "panic",
+    "how": "",
+    "frames": [
+      "café.Ouvrir",
+      "main.main"
+    ],
+    "fingerprint": "8aaacc9dcd0266464075ddd29cc8afaa"
+  },
+  {
+    "name": "70 frames, of which 64 count",
+    "type": "panic",
+    "how": "",
+    "frames": [
+      "main.f01",
+      "main.f02",
+      "main.f03",
+      "main.f04",
+      "main.f05",
+      "main.f06",
+      "main.f07",
+      "main.f08",
+      "main.f09",
+      "main.f10",
+      "main.f11",
+      "main.f12",
+      "main.f13",
+      "main.f14",
+      "main.f15",
+      "main.f16",
+      "main.f17",
+      "main.f18",
+      "main.f19",
+      "main.f20",
+      "main.f21",
+      "main.f22",
+      "main.f23",
+      "main.f24",
+      "main.f25",
+      "main.f26",
+      "main.f27",
+      "main.f28",
+      "main.f29",
+      "main.f30",
+      "main.f31",
+      "main.f32",
+      "main.f33",
+      "main.f34",
+      "main.f35",
+      "main.f36",
+      "main.f37",
+      "main.f38",
+      "main.f39",
+      "main.f40",
+      "main.f41",
+      "main.f42",
+      "main.f43",
+      "main.f44",
+      "main.f45",
+      "main.f46",
+      "main.f47",
+      "main.f48",
+      "main.f49",
+      "main.f50",
+      "main.f51",
+      "main.f52",
+      "main.f53",
+      "main.f54",
+      "main.f55",
+      "main.f56",
+      "main.f57",
+      "main.f58",
+      "main.f59",
+      "main.f60",
+      "main.f61",
+      "main.f62",
+      "main.f63",
+      "main.f64",
+      "main.f65",
+      "main.f66",
+      "main.f67",
+      "main.f68",
+      "main.f69",
+      "main.f70"
+    ],
+    "fingerprint": "e8ab1b3795979298aa9f45520721a183"
+  },
+  {
+    "name": "frames, and a signal that is left out for them",
+    "type": "panic",
+    "how": "SIGABRT",
+    "frames": [
+      "main.fault"
+    ],
+    "fingerprint": "dd46b797abbe1616e4e364896152e957"
+  },
+  {
+    "name": "no frame, killed by a signal",
+    "type": "signal",
+    "how": "SIGKILL",
+    "frames": [],
+    "fingerprint": "7d750955cb216e6b5c5af31b8833ca91"
+  },
+  {
+    "name": "no frame, a status",
+    "type": "status",
+    "how": "0xc0000005",
+    "frames": [],
+    "fingerprint": "92a39c84fff2ad721161ae167d6aea7f"
+  },
+  {
+    "name": "no frame, and nothing known of the end",
+    "type": "panic",
+    "how": "",
+    "frames": [],
+    "fingerprint": "9c553f3ca478a85d0776bfe18ee47b21"
+  }
+]
