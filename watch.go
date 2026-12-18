@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/forkcloser/go-xhttp/retry"
+	"go.farcloser.world/xhttp/retry"
 )
 
 const (

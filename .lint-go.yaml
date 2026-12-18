@@ -82,7 +82,7 @@ golangci:
           main:
             allow:
               # The requests go through the house's client.
-              - github.com/forkcloser/go-xhttp
+              - go.farcloser.world/xhttp
               # The requests are compressed with zstd, which the standard
               # library has no encoder of.
               - github.com/klauspost/compress/zstd

@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/forkcloser/go-telemetry"
+	"go.farcloser.world/telemetry"
 )
 
 // A program's main: Watch first, then the exporter beside the handler the
