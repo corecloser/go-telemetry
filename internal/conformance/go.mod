@@ -4,7 +4,6 @@ go 1.27.0
 
 require (
 	github.com/klauspost/compress v1.20.5
-	go.farcloser.world/telemetry v0.0.0-20261219193956-2d674372ebc3
 	go.farcloser.world/xhttp v0.0.0-20261219190635-513db456d14b
 	go.opentelemetry.io/proto/otlp v1.12.0
 	google.golang.org/protobuf v1.36.12
