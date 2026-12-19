@@ -1,0 +1,13 @@
+description: "Logs, metrics and crash reports of a Go program sent to an OTLP/HTTP endpoint, behind log/slog: nothing written to disk, nothing that makes the program wait"
+topics:
+  - crash-reporting
+  - go
+  - go-library
+  - golang
+  - logging
+  - metrics
+  - observability
+  - opentelemetry
+  - otlp
+  - slog
+  - telemetry
