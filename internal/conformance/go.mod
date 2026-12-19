@@ -3,7 +3,8 @@ module go.farcloser.world/telemetry/internal/conformance
 go 1.27.0
 
 require (
-	github.com/klauspost/compress v1.20.5
+	github.com/klauspost/compress v1.21.0
+	go.farcloser.world/telemetry v0.0.0-20261219205701-41ed388d2f09
 	go.farcloser.world/xhttp v0.0.0-20261219190635-513db456d14b
 	go.opentelemetry.io/proto/otlp v1.12.0
 	google.golang.org/protobuf v1.36.12
