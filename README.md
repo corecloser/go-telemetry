@@ -210,6 +210,9 @@ carries:
   is told how the program ended;
 - `crash.stacktrace.cut`, the bytes left out of a text longer than 64 KiB.
 
+[The crash record](docs/crash-record.md) states it for a sender in any
+language, with the fingerprints a list of cases must give.
+
 The watcher takes 30 seconds at most to deliver (`Config.CrashDelivery`),
 sending again while the endpoint cannot take the report for now: after a
 second, then twice as long each time up to eight seconds, or after what the

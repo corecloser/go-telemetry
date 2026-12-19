@@ -1,6 +1,11 @@
 package conformance_test
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"regexp"
 	"runtime/debug"
 	"strings"
@@ -209,5 +214,64 @@ func TestAFingerprintIsOfTheProgramsOwnFrames(t *testing.T) {
 
 	if said := text(recovered(t, sends, "a fault", []byte(stack))["crash.fingerprint"]); quoting != said {
 		t.Errorf("the same frames under a value that quotes a traceback: %q, want %q", quoting, said)
+	}
+}
+
+// TestTheFingerprintsOfTheContract: the cases docs/crash-record.md gives a
+// sender in any language are what its rule makes of them, worked out here
+// apart from the library; and what the library makes of those it can be
+// handed, a panic's, through Recovered.
+func TestTheFingerprintsOfTheContract(t *testing.T) {
+	t.Parallel()
+
+	written, err := os.ReadFile(filepath.Join("..", "..", "docs", "crash-fingerprints.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var cases []struct {
+		Name        string   `json:"name"`
+		Type        string   `json:"type"`
+		How         string   `json:"how"`
+		Frames      []string `json:"frames"`
+		Fingerprint string   `json:"fingerprint"`
+	}
+
+	if err = json.Unmarshal(written, &cases); err != nil || len(cases) == 0 {
+		t.Fatalf("%d cases: %v", len(cases), err)
+	}
+
+	sends := open(t)
+
+	for _, given := range cases {
+		lines := append([]string{given.Type}, given.Frames[:min(len(given.Frames), 64)]...)
+		if len(given.Frames) == 0 {
+			lines = append(lines, given.How)
+		}
+
+		sum := sha256.Sum256([]byte(strings.Join(lines, "\n")))
+
+		if ruled := hex.EncodeToString(sum[:16]); ruled != given.Fingerprint {
+			t.Errorf("%s: the rule gives %s, the case says %s", given.Name, ruled, given.Fingerprint)
+		}
+
+		if given.Type != "panic" {
+			continue
+		}
+
+		var stack strings.Builder
+
+		if len(given.Frames) > 0 {
+			stack.WriteString("goroutine 1 [running]:\n")
+		}
+
+		for _, frame := range given.Frames {
+			stack.WriteString(frame + "(0x1, 0x2)\n\t/src/main.go:7 +0x18\n")
+		}
+
+		made := recovered(t, sends, "a fault", []byte(stack.String()))["crash.fingerprint"]
+		if made != given.Fingerprint {
+			t.Errorf("%s: the library gives %v, the case says %s", given.Name, made, given.Fingerprint)
+		}
 	}
 }
