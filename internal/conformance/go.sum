@@ -6,8 +6,6 @@ github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 h1:vzlTzzi4tHLa/JQdIE5LeXw6SEX
 github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0/go.mod h1:FHXQZnW5pA0txiMr3jApv9uNJzZ+7mYZd+u+PPenCFU=
 github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
 github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-go.farcloser.world/telemetry v0.0.0-20261219213135-11e51ba7de05 h1:ifNqv/z8bshF49PXjt9W1U8J/a6+1ROT/mkTtcFCJho=
-go.farcloser.world/telemetry v0.0.0-20261219213135-11e51ba7de05/go.mod h1:6mkTU0Z+JBgyPIODRqlXth1BRldGQKR+Y84uTXuFqUQ=
 go.farcloser.world/xhttp v0.0.0-20261220000427-34da558d8f3a h1:ZkVHgoj2FlO2yuMSg1CvN/pa9bVQRw75NA+xOdxSUmU=
 go.farcloser.world/xhttp v0.0.0-20261220000427-34da558d8f3a/go.mod h1:b0IIgQsL8bq0nyHIsTdBggt1Zfie4cf700XwB2/lcDk=
 go.opentelemetry.io/proto/otlp v1.12.0 h1:QCPOHxzH43EdCgIvfayKyU2/2HFG9xgvE5dhI/YF1iM=
